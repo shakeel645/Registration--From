@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #4158D0, #C850C0, #FFCC70, #0093E9);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1 {
+  text-align: center;
+  font-weight: 700;
+  font-size: 2.3rem;
+  color: white;
+  margin: 20px 0;
+  text-shadow: 0 0 8px rgba(0,0,0,0.4);
+}
+
+/* Layout */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* LEFT SIDE (Enrolled Students) */
+.Enrolled_Students {
+  flex: 0 0 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 25px;
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(255,255,255,0.25);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3), inset 0 0 15px rgba(0,224,255,0.25);
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.Enrolled_Students:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35), inset 0 0 20px rgba(0,224,255,0.4);
+}
+.Enrolled_Students h2 {
+  font-weight: 600;
+  color: #00e0ff;
+  text-shadow: 0 0 10px rgba(0,224,255,0.9);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* RIGHT SIDE (Form) */
+.form {
+  flex: 0 0 50%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease;
+}
+.form:hover {
+  transform: translateY(-5px);
+}
+
+/* Inputs & Labels */
+label {
+  font-weight: 500;
+  color: white;
+  margin-bottom: 6px;
+  display: block;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 0.9rem;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  background: rgba(255,255,255,0.3);
+  box-shadow: 0 0 8px #00e0ff;
+}
+
+/* Buttons */
+.btn {
+  font-weight: bold;
+  border-radius: 12px;
+  padding: 12px 20px;
+  transition: all 0.3s ease;
+  border: none;
+  color: white;
+}
+.btn-primary {
+  background: linear-gradient(90deg, #0072ff, #00c6ff);
+  box-shadow: 0 4px 15px rgba(0,114,255,0.6);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(0,114,255,0.9);
+  transform: scale(1.05);
+}
+.btn-danger {
+  background: linear-gradient(90deg, #ff416c, #ff4b2b);
+  box-shadow: 0 4px 15px rgba(255,65,108,0.6);
+}
+.btn-danger:hover {
+  box-shadow: 0 6px 20px rgba(255,65,108,0.9);
+  transform: scale(1.05);
+}
+
+/* Table */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  color: white;
+}
+th, td {
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.9rem;
+}
+th {
+  background: rgba(0, 114, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+tr:hover {
+  background-color: rgba(255,255,255,0.15);
+}
+
+/* Student Image */
+td img {
+  border-radius: 10px;
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border: 2px solid #00e0ff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+td img:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 15px #00e0ff;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .row {
+    flex-direction: column;
+  }
+  .form, .Enrolled_Students {
+    flex: 100%;
+    max-width: 100%;
+  }
+}
